@@ -32,8 +32,7 @@
 **[Screenshots](#-screenshots)** &nbsp;·&nbsp;
 **[How it works](#-how-it-works)** &nbsp;·&nbsp;
 **[Run it locally](#-run-it-locally)** &nbsp;·&nbsp;
-**[Deployment](#-deployment)** &nbsp;·&nbsp;
-**[Team](#-team)**
+**[Deployment](#-deployment)**
 
 </div>
 
@@ -334,27 +333,7 @@ It asks for the Aiven connection details when it runs, so no password is stored 
 
 <br>
 
-## 👥 Team
-
 <div align="center">
-
-| | Name | Role |
-|:-:|---|---|
-| 👩‍💻 | **Hetvi Prajapati** | Developer |
-| 👩‍💻 | **Janvi Patel** | Developer |
-| 👩‍💻 | **Parthvi Panchal** | Developer |
-| 🎓 | **Prof. Naisargi Oza** | Project guide |
-
-**Department of Computer Application · Ahmedabad Institute of Technology**<br>
-<sub>Affiliated to Gujarat Technological University · Approved by AICTE · MCA Semester III</sub>
-
-</div>
-
-<br>
-
-<div align="center">
-
-If you like this project, please give it a ⭐
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366F1,100:7C3AED&height=120&section=footer" width="100%" alt="">
 
