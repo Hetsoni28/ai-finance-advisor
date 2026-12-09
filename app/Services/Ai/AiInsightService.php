@@ -28,7 +28,8 @@ final class AiInsightService
     private const KEYWORDS = [
         'expense' => [
             'Food'     => ['swiggy', 'zomato', 'restaurant', 'cafe', 'coffee', 'starbucks', 'pizza', 'dominos', 'domino', 'mcdonald', 'kfc', 'burger',
-                           'grocery', 'groceries', 'bigbasket', 'blinkit', 'zepto', 'instamart', 'dmart', 'milk', 'vegetables', 'fruits', 'lunch',
+                           'grocery', 'groceries', 'kirana', 'supermarket', 'provision', 'provisions', 'ration', 'bigbasket', 'blinkit', 'zepto',
+                           'instamart', 'dmart', 'd-mart', 'reliance fresh', 'more supermarket', 'milk', 'vegetables', 'fruits', 'lunch',
                            'dinner', 'breakfast', 'tea', 'chai', 'snacks', 'bakery', 'food', 'meal', 'canteen', 'mess', 'tiffin', 'dhaba', 'biryani'],
             'Travel'   => ['uber', 'ola', 'rapido', 'metro', 'train', 'irctc', 'flight', 'indigo', 'air india', 'vistara', 'bus', 'redbus',
                            'petrol', 'diesel', 'fuel', 'cab', 'taxi', 'auto', 'rickshaw', 'toll', 'fastag', 'parking', 'makemytrip', 'goibibo',
@@ -185,6 +186,20 @@ final class AiInsightService
     /* ------------------------------------------------------------------ */
 
     /** @return array{category: ?string, source: string} source = 'keywords' | 'gemini' | 'none' */
+    /** Category from the fixed keyword list only (no AI call), or null if no keyword matches. */
+    private function keywordCategory(string $text, string $type): ?string
+    {
+        $lower = Str::lower($text);
+        foreach (self::KEYWORDS[$type] as $category => $words) {
+            foreach ($words as $w) {
+                if (preg_match('/(^|[^a-z0-9])' . preg_quote($w, '/') . '([^a-z0-9]|$)/u', $lower)) {
+                    return $category;
+                }
+            }
+        }
+        return null;
+    }
+
     public function suggestCategory(string $title, string $type): array
     {
         $type = $type === 'income' ? 'income' : 'expense';
@@ -195,12 +210,8 @@ final class AiInsightService
             return ['category' => null, 'source' => 'none'];
         }
 
-        foreach (self::KEYWORDS[$type] as $category => $words) {
-            foreach ($words as $w) {
-                if (preg_match('/(^|[^a-z0-9])' . preg_quote($w, '/') . '([^a-z0-9]|$)/u', $lower)) {
-                    return ['category' => $category, 'source' => 'keywords'];
-                }
-            }
+        if ($hit = $this->keywordCategory($lower, $type)) {
+            return ['category' => $hit, 'source' => 'keywords'];
         }
 
         $allowed = $type === 'income' ? self::INCOME_CATEGORIES : self::EXPENSE_CATEGORIES;
@@ -349,7 +360,11 @@ final class AiInsightService
             . "- merchant: the shop or company name as printed.\n"
             . "- title: a short description for an expense list, at most 40 characters, e.g. \"Swiggy order\", \"BigBasket groceries\", \"Apollo Pharmacy medicines\".\n"
             . "- date: the bill date in YYYY-MM-DD. Indian bills usually write dates as DD/MM/YYYY. Use null if no date is visible. Today is {$today}.\n"
-            . '- category: exactly one of ' . implode(', ', self::EXPENSE_CATEGORIES) . ".\n"
+            . '- category: exactly one of ' . implode(', ', self::EXPENSE_CATEGORIES) . ". Meaning:\n"
+            . "    Food = restaurants, food delivery, cafes, AND groceries: kirana / supermarket / provision store bills, milk, vegetables, fruits.\n"
+            . "    Travel = cab, fuel, train, bus, flight, hotel. Bills = electricity, phone, internet, rent, EMI, insurance, subscriptions, fees.\n"
+            . "    Shopping = clothes, shoes, electronics, gadgets, furniture, online shopping (Amazon, Flipkart). Health = pharmacy, doctor, hospital, gym.\n"
+            . "    Others = anything else. A bill that is mostly food items or groceries is Food, not Shopping.\n"
             . "- currency: the currency code shown, e.g. INR.\n"
             . "- If the image is not a bill or receipt, set is_receipt to false and everything else to null.\n"
             . "- Never guess a number you cannot read; use null instead.";
@@ -394,9 +409,10 @@ final class AiInsightService
         $title = trim((string) ($data['title'] ?? '')) ?: trim((string) ($data['merchant'] ?? ''));
         $title = $title !== '' ? Str::limit(preg_replace('/\s+/', ' ', strip_tags($title)), 60, '') : null;
 
-        // Category: must be one of ours; otherwise reuse the keyword/AI suggester on the title.
-        $category = null;
-        foreach (self::EXPENSE_CATEGORIES as $c) {
+        // Category: the app's own keyword rules on the title/shop name win (same result as typing it in);
+        // otherwise Gemini's choice if it is one of ours; otherwise the keyword/AI suggester on the title.
+        $category = $this->keywordCategory(trim(($title ?? '') . ' ' . ($data['merchant'] ?? '')), 'expense');
+        if ($category === null) foreach (self::EXPENSE_CATEGORIES as $c) {
             if (strcasecmp(trim((string) ($data['category'] ?? '')), $c) === 0) { $category = $c; }
         }
         if ($category === null && $title) {
