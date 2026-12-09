@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Receipt scanning: upload bill photo, Gemini reads it, the app checks every value, the expense form is filled">
+  <style>
+    .t { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; }
+    @keyframes glow { 0%, 18%, 100% { stroke-opacity: .15; } 6%, 12% { stroke-opacity: 1; } }
+    @keyframes run { from { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateX(58px); opacity: 0; } }
+    @keyframes scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(46px); } }
+    @keyframes tick { 0%, 60% { stroke-dashoffset: 30; } 80%, 100% { stroke-dashoffset: 0; } }
+    @keyframes fillin { 0%, 55% { transform: scaleX(0); } 80%, 100% { transform: scaleX(1); } }
+    .n { stroke: #818CF8; stroke-opacity: .15; animation: glow 8s ease-in-out infinite backwards; }
+    .n2 { animation-delay: 2s; } .n3 { animation-delay: 4s; } .n4 { animation-delay: 6s; }
+    .d { animation: run 1.4s linear infinite; }
+    .d2 { animation-delay: .45s; } .d3 { animation-delay: .9s; }
+    .bar { animation: scan 2.4s ease-in-out infinite; }
+    .ck { stroke-dasharray: 30; animation: tick 2.8s ease-out infinite; }
+    .ck2 { animation-delay: .3s; } .ck3 { animation-delay: .6s; }
+    .f { transform-box: fill-box; transform-origin: left center; animation: fillin 3s ease-out infinite; }
+    .f2 { animation-delay: .3s; } .f3 { animation-delay: .6s; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0B14"/><stop offset="1" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#818CF8"/><stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="22" fill="url(#bg)"/>
+  <text x="40" y="46" class="t" font-size="15" font-weight="700" fill="#A5B4FC" letter-spacing="2">HOW RECEIPT SCANNING WORKS</text>
+
+  <!-- connectors with moving dots -->
+  <g fill="#A78BFA">
+    <g transform="translate(296 160)"><path d="M0 0H58" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><circle class="d" r="4"/><circle class="d d2" r="4"/><circle class="d d3" r="4"/></g>
+    <g transform="translate(578 160)"><path d="M0 0H58" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><circle class="d" r="4"/><circle class="d d2" r="4"/><circle class="d d3" r="4"/></g>
+    <g transform="translate(860 160)"><path d="M0 0H58" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><circle class="d" r="4"/><circle class="d d2" r="4"/><circle class="d d3" r="4"/></g>
+  </g>
+
+  <!-- 1. upload -->
+  <rect class="n" x="40" y="72" width="256" height="190" rx="16" fill="#111827" stroke-width="2"/>
+  <text x="62" y="102" class="t" font-size="13" font-weight="700" fill="#818CF8">STEP 1</text>
+  <rect x="62" y="114" width="44" height="58" rx="5" fill="#F9FAFB"/>
+  <path d="M70 128h28M70 137h20M70 146h28M70 155h14" stroke="#9CA3AF" stroke-width="2.5"/>
+  <rect class="bar" x="58" y="114" width="52" height="4" rx="2" fill="#A78BFA"/>
+  <text x="122" y="136" class="t" font-size="17" font-weight="700" fill="#fff">Upload bill photo</text>
+  <text x="122" y="158" class="t" font-size="13" fill="#9CA3AF">from Add Expense</text>
+  <text x="62" y="208" class="t" font-size="13" fill="#C7D2FE">JPG, PNG or WebP</text>
+  <text x="62" y="230" class="t" font-size="13" fill="#C7D2FE">up to 4 MB</text>
+
+  <!-- 2. gemini -->
+  <rect class="n n2" x="354" y="72" width="224" height="190" rx="16" fill="#111827" stroke-width="2"/>
+  <text x="376" y="102" class="t" font-size="13" font-weight="700" fill="#818CF8">STEP 2</text>
+  <rect x="376" y="116" width="44" height="44" rx="12" fill="url(#brand)"/>
+  <path d="M398 124l3.5 9.5 9.5 3.5-9.5 3.5-3.5 9.5-3.5-9.5-9.5-3.5 9.5-3.5z" fill="#fff"/>
+  <text x="432" y="136" class="t" font-size="17" font-weight="700" fill="#fff">Gemini reads it</text>
+  <text x="432" y="158" class="t" font-size="13" fill="#9CA3AF">vision model</text>
+  <text x="376" y="208" class="t" font-size="13" fill="#C7D2FE">grand total, shop name,</text>
+  <text x="376" y="230" class="t" font-size="13" fill="#C7D2FE">bill date, category</text>
+
+  <!-- 3. checks -->
+  <rect class="n n3" x="636" y="72" width="224" height="190" rx="16" fill="#111827" stroke-width="2"/>
+  <text x="658" y="102" class="t" font-size="13" font-weight="700" fill="#818CF8">STEP 3</text>
+  <text x="658" y="134" class="t" font-size="17" font-weight="700" fill="#fff">App checks values</text>
+  <g stroke="#34D399" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="ck" d="M660 166l6 6 12-12"/><path class="ck ck2" d="M660 196l6 6 12-12"/><path class="ck ck3" d="M660 226l6 6 12-12"/>
+  </g>
+  <text x="688" y="172" class="t" font-size="13" fill="#C7D2FE">amount above zero</text>
+  <text x="688" y="202" class="t" font-size="13" fill="#C7D2FE">date not in the future</text>
+  <text x="688" y="232" class="t" font-size="13" fill="#C7D2FE">category from our list</text>
+
+  <!-- 4. form -->
+  <rect class="n n4" x="918" y="72" width="242" height="190" rx="16" fill="#111827" stroke-width="2"/>
+  <text x="940" y="102" class="t" font-size="13" font-weight="700" fill="#818CF8">STEP 4</text>
+  <text x="940" y="134" class="t" font-size="17" font-weight="700" fill="#fff">Form is filled in</text>
+  <g class="t" font-size="12" fill="#9CA3AF">
+    <text x="940" y="166">Amount</text><text x="940" y="192">Date</text><text x="940" y="218">Category</text>
+  </g>
+  <g fill="#fff" fill-opacity=".07"><rect x="1010" y="154" width="126" height="18" rx="5"/><rect x="1010" y="180" width="126" height="18" rx="5"/><rect x="1010" y="206" width="126" height="18" rx="5"/></g>
+  <g fill="#818CF8"><rect class="f" x="1014" y="159" width="70" height="8" rx="4"/><rect class="f f2" x="1014" y="185" width="70" height="8" rx="4"/><rect class="f f3" x="1014" y="211" width="70" height="8" rx="4"/></g>
+  <text x="940" y="248" class="t" font-size="12" fill="#C7D2FE">Nothing is saved until you click Save</text>
+</svg>
